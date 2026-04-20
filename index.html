@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Guangzhou Morning Tea | Yum Cha Culture - Student Project with Interactive Fun</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Light mode (default) */
+    :root {
+      --bg-body: #fef7e8;
+      --bg-card: white;
+      --text-primary: #2c2b28;
+      --text-secondary: #4b4a45;
+      --accent: #b45309;
+      --accent-light: #e6b17e;
+      --header-bg: #fff6e8;
+      --border-card: #fbe5cd;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --btn-bg: #f0e0cb;
+      --btn-hover: #e6ceb0;
+      --fact-bg: #fff2e6;
+      --fact-border: #f5d5b3;
+    }
+
+    body.dark {
+      --bg-body: #1e1b16;
+      --bg-card: #2c2822;
+      --text-primary: #f0ede8;
+      --text-secondary: #cfc9be;
+      --accent: #f0a35e;
+      --accent-light: #a5682c;
+      --header-bg: #2a241d;
+      --border-card: #4a3e30;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --btn-bg: #3e3529;
+      --btn-hover: #5a4c3a;
+      --fact-bg: #3c3227;
+      --fact-border: #785e42;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* header section */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem 1rem 1rem;
+      background: var(--header-bg);
+      border-radius: 3rem 1rem 3rem 1rem;
+      box-shadow: 0 6px 14px var(--shadow);
+      border: 1px solid var(--accent-light);
+      position: relative;
+    }
+
+    .dark-mode-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: var(--btn-bg);
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.5rem 0.8rem;
+      border-radius: 40px;
+      font-weight: bold;
+      color: var(--accent);
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+
+    .dark-mode-toggle:hover {
+      background: var(--btn-hover);
+      transform: scale(0.96);
+    }
+
+    .page-header h1 {
+      font-size: 2.6rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent), #d9822b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .page-header .subhead {
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-top: 2px dotted #f0cf9c;
+      display: inline-block;
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    .intro-text {
+      background: var(--bg-card);
+      padding: 1.2rem 1.8rem;
+      border-radius: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 2px 6px var(--shadow);
+      border-left: 12px solid var(--accent-light);
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .intro-text p {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -12px var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-card);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 28px -14px var(--shadow);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background-color: #d9c7aa;
+      display: block;
+    }
+
+    .card-content {
+      padding: 1.5rem 1.2rem 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+      border-left: 5px solid #f5bc70;
+      padding-left: 12px;
+    }
+
+    .card-description {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    /* fun fact button & hidden fact */
+    .fact-btn {
+      background: var(--btn-bg);
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      margin: 0.5rem 0 0.25rem 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      color: var(--accent);
+      transition: background 0.2s;
+    }
+
+    .fact-btn:hover {
+      background: var(--btn-hover);
+      transform: scale(0.97);
+    }
+
+    .extra-fact {
+      display: none;
+      margin-top: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: var(--fact-bg);
+      border-radius: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      border-left: 4px solid var(--accent-light);
+      line-height: 1.4;
+    }
+
+    .extra-fact.show-fact {
+      display: block;
+    }
+
+    /* student badge */
+    .student-badge {
+      display: inline-block;
+      background: var(--btn-bg);
+      font-size: 0.7rem;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-top: 0.6rem;
+      font-weight: normal;
+      color: var(--accent);
+    }
+
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      border-top: 2px dashed var(--accent-light);
+      padding-top: 1.8rem;
+      background: var(--header-bg);
+      border-radius: 2rem;
+      padding: 1.5rem;
+    }
+
+    .footer-note a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .extra-tip {
+      background: var(--fact-bg);
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1rem;
+      text-align: center;
+      font-weight: 500;
+      color: var(--accent);
+      border: 1px solid var(--border-card);
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 1.2rem;
+      }
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      .card-title {
+        font-size: 1.4rem;
+      }
+      .dark-mode-toggle {
+        top: 0.7rem;
+        right: 0.8rem;
+        font-size: 1.2rem;
+        padding: 0.3rem 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="page-header">
+    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+    <h1>☕ Guangzhou Morning Tea<br><span style="font-size: 1.6rem;">Yum Cha · 饮茶</span></h1>
+    <div class="subhead">A student's guide to Cantonese tea culture</div>
+    <div class="student-badge">✨ interactive project | click fun facts ✨</div>
+  </header>
+
+  <div class="intro-text">
+    <p>📍 "Yum Cha" means "drink tea" in Cantonese. It's a morning tradition in Guangzhou where families and friends share tea, snacks, and stories. Let's explore the most important parts of this tasty culture! <strong>👉 Try clicking the "Fun Fact" button on each card!</strong></p>
+  </div>
+
+  <!-- INDEPENDENT CONTAINERS: each card has image, title, description, plus interactive fun fact button -->
+  <div class="cards-grid">
+    
+    <!-- 1. ORIGINS & DEVELOPMENT -->
+    <div class="card">
+      <img class="card-img" 
+           src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Lin_Hing_Tea_House_2020.jpg/500px-Lin_Hing_Tea_House_2020.jpg" 
+           alt="Traditional Guangzhou tea house interior"
+           loading="lazy"
+           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Guangzhou_Restaurant_inside_2012.jpg/400px-Guangzhou_Restaurant_inside_2012.jpg'">
+      <div class="card-content">
+        <h2 class="card-title">Origins & Development</h2>
+        <div class="card-description">
+          Yum Cha started in Guangzhou during the Qing dynasty (over 150 years ago!). Small tea houses called "yi li guan" appeared along the Pearl River. 
+          Merchants and workers stopped for tea and simple snacks. Later, these tea houses became big, lively restaurants. 
+          Today, morning tea is a UNESCO‑style heritage of Cantonese life — people still gather at dawn to share dim sum and tea!
+        </div>
+        <button class="fact-btn" data-fact="origin">📖 Fun fact</button>
+        <div id="fact-origin" class="extra-fact">
+          🎋 Did you know? The very first tea houses were called "erli guan" (two‑cent houses) because tea cost only two cents! Also, morning tea was originally for laborers who needed early breakfast.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SIGNATURE DIM SUM DISHES (特色食物) -->
+    <div class="card">
+      <img class="card-img" 
+           src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Dim_sum_basket_%2814368394269%29.jpg/500px-Dim_sum_basket_%2814368394269%29.jpg" 
+           alt="Bamboo steamers with dim sum"
+           loading="lazy"
+           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/HK_Central_Wing_Kee_Restaurant_dim_sum_steamed_dumplings.jpg/400px-HK_Central_Wing_Kee_Restaurant_dim_sum_steamed_dumplings.jpg'">
+      <div class="card-content">
+        <h2 class="card-title">Signature Dim Sum Dishes</h2>
+        <div class="card-description">
+          🥟 Dim sum are small, tasty bites served with tea. MUST-TRY items: 
+          <strong>Har Gow</strong> (shrimp dumplings – crystal skin!), 
+          <strong>Siu Mai</strong> (pork & mushroom dumplings), 
+          <strong>Char Siu Bao</strong> (fluffy BBQ pork buns), 
+          <strong>Phoenix claws</strong> (chicken feet in black bean sauce) and 
+          <strong>Rice rolls</strong> (cheung fun). Each steamer holds a surprise — so delicious!
+        </div>
+        <button class="fact-btn" data-fact="dimsum">📖 Fun fact</button>
+        <div id="fact-dimsum" class="extra-fact">
+          🥠 There are over 2,000 types of dim sum! Har Gow (shrimp dumpling) is considered the "king of dim sum" because its translucent wrapper is very hard to make perfectly.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. THE ART OF TEA PAIRING (tea culture & tea types) -->
+    <div class="card">
+      <img class="card-img" 
+           src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Chinese_tea_set_with_tea%2C_Benoy_K_Behl_%281%29.jpg/500px-Chinese_tea_set_with_tea%2C_Benoy_K_Behl_%281%29.jpg" 
+           alt="Traditional Chinese tea set"
+           loading="lazy"
+           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Pu%27er_tea_steeping.jpg/400px-Pu%27er_tea_steeping.jpg'">
+      <div class="card-content">
+        <h2 class="card-title">The Art of Tea Pairing</h2>
+        <div class="card-description">
+          🍃 Tea is the heart of Yum Cha. Common teas: <strong>Bo Lei (Pu-erh)</strong> – dark and earthy, helps digestion; 
+          <strong>Ti Kuan Yin (Iron Goddess)</strong> – floral oolong; <strong>Jasmine tea</strong> – light and fragrant. 
+          Different teas match different dim sum: strong tea cuts through rich BBQ pork, while jasmine goes well with shrimp dumplings. 
+          The server keeps pouring — and you say "thank you" by tapping two fingers on the table!
+        </div>
+        <button class="fact-btn" data-fact="tea">📖 Fun fact</button>
+        <div id="fact-tea" class="extra-fact">
+          🫖 In old Guangzhou, tea masters could guess your mood by the tea you ordered! Pu-erh tea was aged like fine wine — some cakes are over 50 years old and worth thousands of dollars.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. YUM CHA ETIQUETTE (table manners & finger tapping) -->
+    <div class="card">
+      <img class="card-img" 
+           src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Chinese_Tea_Cup.JPG/500px-Chinese_Tea_Cup.JPG" 
+           alt="Chinese tea cup with traditional gesture"
+           loading="lazy"
+           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Chinese_tea_culture_tapping.jpg/400px-Chinese_tea_culture_tapping.jpg'">
+      <div class="card-content">
+        <h2 class="card-title">Yum Cha Etiquette</h2>
+        <div class="card-description">
+          ✨ Fun rules! <strong>1. Finger tapping:</strong> When someone pours you tea, lightly tap two fingers on the table (a "kowtow" gesture to say thanks). 
+          <strong>2. Pour for others first:</strong> Always fill others' cups before your own. 
+          <strong>3. Never flip the teapot lid:</strong> Placing the lid upside down means "please add hot water". 
+          It's a friendly, noisy, and happy morning ritual. Remember to share and smile!
+        </div>
+        <button class="fact-btn" data-fact="etiquette">📖 Fun fact</button>
+        <div id="fact-etiquette" class="extra-fact">
+          👏 Legend says the finger tapping gesture comes from the Qing Emperor who secretly traveled in disguise. His servant tapped fingers to thank him for pouring tea without revealing the emperor's identity!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- extra student tip container (non-interactive but adds charm) -->
+  <div class="extra-tip">
+    <p>🎓 Student interactive zone: Click any "📖 Fun fact" button to uncover hidden stories. <br>➕ Also try the 🌙 Dark Mode button on the top right — see the colors change!</p>
+  </div>
+
+  <footer class="footer-note">
+    <p>📸 Images source: Wikimedia Commons (CC BY-SA / free educational use) — thanks to the photographers.<br>
+    🧡 This website was made by a student who loves Cantonese food. Simple words, interactive fun!<br>
+    © 2025 Guangzhou Yum Cha Project | for school assignment only</p>
+  </footer>
+</div>
+
+<script>
+  // ----- INTERACTIVITY 1: TOGGLE FUN FACTS ON EACH CARD -----
+  const factButtons = document.querySelectorAll('.fact-btn');
+  
+  factButtons.forEach(button => {
+    button.addEventListener('click', function(event) {
+      event.stopPropagation();
+      const cardContent = this.closest('.card-content');
+      if (cardContent) {
+        const extraFactDiv = cardContent.querySelector('.extra-fact');
+        if (extraFactDiv) {
+          extraFactDiv.classList.toggle('show-fact');
+          if (extraFactDiv.classList.contains('show-fact')) {
+            this.innerHTML = '🔽 Less fact';
+          } else {
+            this.innerHTML = '📖 Fun fact';
+          }
+        }
+      }
+    });
+  });
+  
+  // ----- INTERACTIVITY 2: DARK MODE TOGGLE (with persistent class on body) -----
+  const toggleBtn = document.getElementById('darkModeToggle');
+  const body = document.body;
+  
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark');
+    toggleBtn.innerHTML = '☀️ Light Mode';
+  } else {
+    if (body.classList.contains('dark')) body.classList.remove('dark');
+    toggleBtn.innerHTML = '🌙 Dark Mode';
+  }
+  
+  function setDarkMode(isDark) {
+    if (isDark) {
+      body.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+      toggleBtn.innerHTML = '☀️ Light Mode';
+    } else {
+      body.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+      toggleBtn.innerHTML = '🌙 Dark Mode';
+    }
+  }
+  
+  toggleBtn.addEventListener('click', () => {
+    const currentlyDark = body.classList.contains('dark');
+    setDarkMode(!currentlyDark);
+  });
+  
+  document.querySelectorAll('.extra-fact').forEach(fact => {
+    fact.classList.remove('show-fact');
+  });
+  factButtons.forEach(btn => {
+    btn.innerHTML = '📖 Fun fact';
+  });
+</script>
+</body>
+</html>
